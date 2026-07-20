@@ -1,0 +1,27 @@
+<div class="container">
+  <h2 style="margin-bottom:1.5rem">Available Courses</h2>
+
+  <p *ngIf="loading$ | async" class="loading">Loading courses...</p>
+
+  <ng-container *ngIf="!(loading$ | async)">
+    <ng-container *ngIf="(courses$ | async) as courses">
+      <ng-template #noCourses><p>No courses available.</p></ng-template>
+
+      <div *ngIf="courses.length > 0; else noCourses"
+           style="display:grid; grid-template-columns: repeat(auto-fill,minmax(280px,1fr)); gap:1rem">
+
+        <app-course-card
+          *ngFor="let course of courses; trackBy: trackByCourseId"
+          [course]="course"
+          (enrollRequested)="onEnroll($event)"
+          (click)="onCardClick(course.id)"
+          style="cursor:pointer">
+        </app-course-card>
+      </div>
+
+      <p *ngIf="selectedCourseId" style="margin-top:1rem; color:#1976d2">
+        Selected course ID: {{ selectedCourseId }}
+      </p>
+    </ng-container>
+  </ng-container>
+</div>
